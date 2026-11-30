@@ -1,0 +1,7 @@
+Board Game Cards 1.6
+- English UI: English cards, original titles, primary covers; A4 / US Letter.
+- Polish UI: card language/title/cover controls; A4. PL preferences preserved.
+- Optional BGG token checkbox directly below combined download, bilingual hover/click guide.
+- Token mode uses BGG API, no-token mode retains alternative sources.
+- PDF and sheet preview use selected paper dimensions; 9 cards of 63 x 88 mm.
+- Token is not persisted. Single Start.bat retained.

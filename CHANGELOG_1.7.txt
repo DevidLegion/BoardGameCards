@@ -1,0 +1,5 @@
+Board Game Cards 1.7
+- Optional support panel: Ko-fi (EN) / Suppi (PL).
+- Language-specific widget loading and direct links.
+- Third-party widgets isolated from the main application.
+- All 1.6 card, data and PDF functionality retained.

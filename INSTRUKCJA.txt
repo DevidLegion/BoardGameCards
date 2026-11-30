@@ -1,0 +1,59 @@
+BOARD GAME CARDS 1.7 — Szybki start (Polski)
+
+1. Rozpakuj cały ZIP do nowego folderu. Uruchom Start.bat.
+   Python 3 nadal jest wymagany: https://www.python.org/downloads/
+   Przy pierwszym uruchomieniu instalują się Pillow i ReportLab.
+   Podczas korzystania z aplikacji nie zamykaj okna konsoli.
+2. W górnym menu wybierz Polski. Zaimportuj CSV wyeksportowany ze swojej kolekcji BGG.
+3. Domyślnie bez tokenu. Aby użyć oficjalnego API, zaznacz „Użyj tokenu BGG API”
+   pod głównym przyciskiem i wklej zatwierdzony token. Najedź na opcję lub ?
+   (albo kliknij ?) po instrukcję rejestracji. Kliknij raz „Pobierz dane i okładki”.
+   W trybie tokenu program pobiera szczegóły i brakujące okładki z BGG.
+   Bez tokenu: Program najpierw pobiera informacje,
+   następnie brakujące okładki z uwzględnieniem adresów znalezionych podczas
+   pierwszego etapu. Zapisuje projekt po każdym etapie i zachowuje istniejące
+   dane. Ponowne kliknięcie ponawia uzupełnianie braków. Dostępność zależy od źródeł.
+4. Zaznacz gry i kliknij „Pobierz PDF do druku”. Niżej są ustawienia wydruku.
+   A4, dziewięć kart 63 × 88 mm na arkusz, skala 100%, domyślnie druk dwustronny
+   wzdłuż długiej krawędzi. Sprawdź wyrównanie na zwykłym papierze.
+   Przy angielskim interfejsie dostępny jest także US Letter. Na Letter
+   pozostaje 9 kart 63 × 88 mm, ale marginesy pionowe są wąskie (5,7 mm).
+   Sprawdź obszar drukowalny drukarki i wydruk próbny przy skali 100%.
+
+JĘZYK
+Domyślny interfejs: angielski. W trybie EN karty są angielskie, tytuły
+oryginalne, okładki podstawowe. W trybie PL można wybrać język kart,
+rodzaj tytułu i okładki. Polski interfejs drukuje na A4. Poprzednie ustawienia
+PL i wybór papieru EN są zachowywane przy przełączaniu języka. Angielskie karty automatycznie korzystają
+ze skróconych opisów źródłowych bez Ollama. Panel Ollama pojawia się wyłącznie,
+gdy efektywny język kart to polski. Do przygotowania polskich opisów zainstaluj
+https://ollama.com/ i wykonaj w terminalu: ollama pull qwen2.5:3b
+Uruchom Ollama, kliknij „Przygotuj polskie opisy (Ollama)”. Potrzebne są wcześniej
+pobrane opisy źródłowe. Sprawdź poprawność wygenerowanych tekstów. Opisy PL i EN
+są przechowywane osobno. Mechaniki pozostają w języku angielskim.
+
+OPCJE ZAAWANSOWANE
+Rozwiń „Zaawansowane źródła i naprawa danych”, aby odzyskać okładki, wczytać
+XML BGG lub dodatkową bazę CSV, pobrać raport braków, wczytać przykład. Opcjonalne API BGG znajduje się teraz w głównym panelu. Większa baza Kaggle jest domyślnie włączona i może
+pobierać większe pliki. Możesz ją wyłączyć. Token BGG nie jest zapisywany.
+Nie gwarantujemy dostępności danych i okładek w zewnętrznych źródłach.
+Przed udostępnianiem danych lub grafik sprawdź ich licencje.
+
+AKTUALIZACJA
+W starej wersji wyeksportuj projekt JSON, zamknij program, rozpakuj nowy ZIP
+do innego folderu i otwórz zapisany JSON. Nie zaczynaj od CSV, jeżeli chcesz
+zachować pobrane okładki, poprawki i statusy wydruku. W razie potrzeby w sekcji
+zaawansowanej wybierz „Odzyskaj okładki ze starszej wersji”. Wskaż stary projekt
+JSON albo pliki JSON z katalogu cache. Dopasowanie następuje według BGG ID,
+bez nadpisywania istniejących obrazów. Możesz też przed uruchomieniem skopiować
+cache i projekt.json do nowego folderu (nie nadpisuj nowszego projektu).
+Paczka nie zawiera prywatnej kolekcji.
+
+Źródła: BoardGameGeek, TableArchive, Hugging Face (reapxdev), Kaggle (threnjen),
+publiczne repozytorium bgg-images (dostępność może się zmienić). Pierwotny wzór
+kart: Brian / strikerbrian. Linki i raporty dostępne w sekcji zaawansowanej.
+
+WSPARCIE PROJEKTU
+Panel Wesprzyj projekt pokazuje Ko-fi w interfejsie angielskim lub Suppi w polskim.
+Wpłaty są dobrowolne. Jeżeli widget jest blokowany lub się nie wczyta, użyj linku
+pod nim. Widgety zewnętrzne wymagają połączenia z internetem.

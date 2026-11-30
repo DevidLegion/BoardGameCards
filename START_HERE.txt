@@ -1,0 +1,37 @@
+BOARD GAME CARDS 1.7 - WINDOWS EXE BUILD KIT
+
+PL
+1. Rozpakuj cale archiwum do nowego folderu na komputerze z Windows.
+2. Zamknij poprzednia wersje aplikacji. Do kompilacji potrzebny jest
+   Python 3.10-3.14 (64-bit) i internet. Odbiorcom EXE Python nie bedzie potrzebny.
+3. Uruchom Build_EXE.bat. Skrypt instaluje biblioteki w odrebnym srodowisku,
+   kompiluje jeden EXE, uruchamia test i otwiera folder dist po sukcesie.
+4. Uruchom dist\BoardGameCards.exe. Otworzy sie przegladarka.
+   Nie zamykaj okna konsoli, dopoki uzywasz aplikacji.
+5. Udostepniaj tylko BoardGameCards.exe. Nie udostepniaj kolekcji ani tokenu.
+   EXE jest niepodpisany; Windows moze pokazac ostrzezenie SmartScreen.
+   Przed wyslaniem przetestuj uruchomienie i druk na Windows, najlepiej
+   rowniez na drugim komputerze bez Pythona.
+
+Dane EXE: %LOCALAPPDATA%\BoardGameCards\projekt.json i cache.
+Aby przeniesc dane z 1.7, wyeksportuj JSON ze starej wersji, a potem wczytaj
+w EXE. Nie usuwaj starego folderu, zanim sprawdzisz wszystkie karty.
+Mozna skopiowac stary cache do nowej lokalizacji przy zamknietej aplikacji.
+Ollama pozostaje opcjonalna i wymaga osobnej instalacji dla opisow PL.
+Zrodla internetowe i widgety wsparcia wymagaja internetu. EXE nie zawiera
+Twojej prywatnej kolekcji, tokenu, modelu AI ani danych cache.
+
+EN
+Extract the ZIP on a Windows PC, close the old app, run Build_EXE.bat.
+64-bit Python 3.10-3.14 and internet are required only to build the EXE.
+After a successful build and self-test, share ONLY dist\BoardGameCards.exe.
+Double-click the EXE; the browser opens. Keep the console window open.
+The executable is unsigned, so Windows may display a SmartScreen warning.
+Test on Windows (ideally on a separate PC without Python) before sharing.
+User data stays in %LOCALAPPDATA%\BoardGameCards, not inside the executable.
+Import your previous JSON project to migrate collection data; keep backups.
+Ollama is optional and separate, for Polish descriptions. Internet is needed
+for online data sources and support widgets.
+
+Build status: source self-test passed on Linux. Actual Windows compilation
+and Windows runtime testing must be performed by running Build_EXE.bat.
