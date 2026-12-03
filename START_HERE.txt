@@ -1,4 +1,4 @@
-BOARD GAME CARDS 1.7 - WINDOWS EXE BUILD KIT
+BOARD GAME CARDS 2.1.4 - WINDOWS EXE BUILD KIT
 
 PL
 1. Rozpakuj cale archiwum do nowego folderu na komputerze z Windows.
@@ -14,7 +14,7 @@ PL
    rowniez na drugim komputerze bez Pythona.
 
 Dane EXE: %LOCALAPPDATA%\BoardGameCards\projekt.json i cache.
-Aby przeniesc dane z 1.7, wyeksportuj JSON ze starej wersji, a potem wczytaj
+Aby zabezpieczyc dane z 1.7, wyeksportuj JSON ze starej wersji, a potem wczytaj
 w EXE. Nie usuwaj starego folderu, zanim sprawdzisz wszystkie karty.
 Mozna skopiowac stary cache do nowej lokalizacji przy zamknietej aplikacji.
 Ollama pozostaje opcjonalna i wymaga osobnej instalacji dla opisow PL.
@@ -35,3 +35,16 @@ for online data sources and support widgets.
 
 Build status: source self-test passed on Linux. Actual Windows compilation
 and Windows runtime testing must be performed by running Build_EXE.bat.
+
+
+2.0: See README_EN.txt / INSTRUKCJA.txt for extended discovery, cover review and optional TableArchive / Brave API keys. The EXE build procedure is unchanged.
+
+2.1.1: XML + CSV merged by BGG ID. Import both files, then use Download data and covers. See the updated language instructions.
+
+
+2.1.2 — Automatic English description quality (no AI):
+The regular Download data and covers action now rejects corrupted or lemmatized descriptions, uses readable short descriptions and checks existing alternative sources when the prose is missing. Valid source sentences are shortened to at most 340 characters and 50 words. When no reliable text is available, a deterministic description is assembled from known theme/type/mechanics tags, or left blank when no usable facts exist. The data report distinguishes source text, metadata fallback, manual text and missing. Manually entered descriptions are preserved. No new controls or dependencies; optional existing Polish Ollama workflow is unchanged. The fallback is not a full rules summary.
+
+2.1.3 — Retains rejected source text for inspection and displays the actual short description in the editor. No changes to cover downloads.
+
+2.1.4 — Removed the redundant “Themes and categories:” prefix from automatic fallback descriptions.

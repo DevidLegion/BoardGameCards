@@ -1,15 +1,26 @@
-BOARD GAME CARDS 1.7 — Quick start (English)
+BOARD GAME CARDS 2.1.4 — Quick start (English)
 
-1. Extract the entire ZIP into a new folder. On Windows double-click Start.bat.
-   Python 3 is still required; install it from https://www.python.org/downloads/
-   if needed. The first run installs Pillow and ReportLab. Keep the console open.
-2. Import BGG CSV (export your owned collection from BoardGameGeek first).
+VERSION 2.1.4 — Recommended collection import
+1. Sign in to BGG in your usual browser. In the app, open “How to export XML and CSV from BGG?” and enter your BGG username.
+2. Open the XML link; when the collection is ready, save it with Ctrl+S as collection.xml. If BGG is preparing the export, refresh later. Open your collection and export CSV for complexity and player recommendations.
+3. Drop both files on the import panel or select them together. Either format works alone. Files are merged by BGG ID, retaining existing edits and print status. XML image URLs are kept for future downloads.
+4. Click Download data and covers. XML collection images take priority over other remote cover sources. Existing automatically sourced covers below 500 px may be replaced by a higher-width image. Manually supplied covers are not replaced. Unknown-source existing images are preserved conservatively. Polish edition art is used when the Polish cover setting is selected and explicit edition URLs exist.
+5. BGG ranking categories fill missing game types. If unavailable, supported mechanics/category rules provide editable suggestions, marked as such in the source information. Other databases still fill missing metadata. XML does not include full game descriptions or mechanics.
+6. Download the data report in Advanced sources and data recovery. The latest 100 completed job stages are saved to download_history.json in the app data folder. Reports include that history; URL query strings are removed from logged requests. Keep your project JSON backup.
+Live image/API downloads and the Windows executable must be tested on your own computer.
+
+
+1. For the source package, run Build_EXE.bat on Windows or install the
+   dependencies with python -m pip install -r requirements.txt and run python app.py.
+   For the packaged Windows EXE, double-click BoardGameCards.exe; no Python is required.
+   Keep the console open.
+2. Import your BGG collection XML and optionally CSV, following the instructions above.
 3. No token is required by default. To use the official API, check Use BGG API
    token just below the main button and paste an approved token. Hover over
    the option or ? (or click ?) for registration instructions. Click Download
    data and covers once. Token mode gets game details and missing covers from BGG.
-   Without a token: Game information is fetched first,
-   then missing cover images, using the newly discovered image URLs where available.
+   Without a token: XML cover URLs are used first, then game information and
+   remaining cover images are retrieved from supplementary sources.
    The project saves results after each stage. Previously filled fields and images
    are preserved. Click again to retry missing data. Availability varies by source.
 4. Choose the cards to print and click Download print PDF. Print settings below
@@ -56,3 +67,40 @@ SUPPORT
 The Support the project panel shows Ko-fi in the English interface or Suppi in
 the Polish interface. Donations are optional. If a widget is blocked or fails to
 load, use the direct link below it. Third-party widgets require internet access.
+
+VERSION 1.8 — Cover recovery and local project storage
+Temporary HTTP failures are retried, with 30/60-second backoff for HTTP 429
+and temporary HTTP 5xx errors, honoring Retry-After. If the requested wait
+is over 120 seconds, the host is deferred until a later run. A second pass
+tries remaining temporary failures. HTTP 401/403 are not retried.
+Use the Low-resolution cover filter or cover report to identify covers
+narrower than 500 px. Find cover opens BGG (or image search for manual cards).
+Paste an image with Ctrl+V in Edit card, or drag an image file onto a card.
+Under Advanced sources and data recovery, Import cover folder matches by
+BGG ID or normalized exact title. Ambiguous matches and existing covers
+are skipped.
+Local project JSON now references separate images in cache/images. The first
+save of an old embedded-image project keeps projekt_before_1.8.json. Export
+JSON remains self-contained: use this for backups and transfer to other PCs.
+Keep cache/images together with projekt.json. Do not copy just the compact
+project file or delete the cache. For rollback, use an exported JSON or
+the pre-1.8 backup; older versions cannot resolve the new local references.
+
+VERSION 1.9 — QR codes
+In Print settings, Include QR code on cards is enabled by default. Choose YouTube - How to play (default), BGG - Game videos or BGG - Game page. YouTube searches use the card language; BGG choices fall back to YouTube if a game has no BGG ID. A valid Custom QR URL in Edit card overrides the global setting. Leave it empty to restore the automatic destination. QR codes appear on card backs and in sheet preview and PDF. No API or Internet is needed to generate them; Internet is needed to open the destination. Print at actual size and test scanning before printing the full deck. Long descriptions may be shortened to fit.
+
+
+VERSION 2.0 — Extended discovery
+Click Download data and covers once. The program first reads available datasets, then checks TableArchive and Wikidata, downloads trusted cover candidates and searches Commons for missing images (up to 20 unsearched games per run; successful searches, including no matches, are cached for seven days). Repeating the operation advances the search. Existing project covers and manual data are retained.
+Resolve missing data: review incomplete cards one at a time; use the candidates, paste or drop an image, enter its direct public HTTPS image URL, or open official publisher/press-kit search links. The program does not assume Commons photographs or generic search results are box covers. Confirm the game, edition, license and permission before use. Export image credits from Advanced sources and data recovery and include the relevant credits with any output using licensed images.
+Optional: TableArchive key enables available signed photo URLs; see https://tablearchive.dev/docs/authentication. A Brave Search API key enables manual image and publisher web search in the review dialog; charges may apply. Neither key is stored. No key is required for basic Wikidata/Commons access. No automatic scraping of publisher pages or undocumented BGG endpoints.
+Additional CSV/JSON datasets: use bgg_id for a BGG ID, or title + year for unambiguous records with no ID. If an ID field exists, it must be a BGG ID, not a publisher's internal numeric ID. JSON supports arrays or an object containing games/items/records. Useful fields: bgg_id,title,year,description,theme,kind,mechanics,description_pl,image_url,cover_urls,publisher,publisher_url,license,attribution. Non-BGG image URLs are review candidates, not automatically accepted.
+External data is incomplete and subject to availability, permissions and terms. Wikidata identification summaries are not treated as full game descriptions. Wikimedia Commons often has photographs rather than box art. Network integrations were tested against mocked responses, not live API calls. See CHANGELOG_2.0.txt and test_v20.py.
+
+
+2.1.2 — Automatic English description quality (no AI):
+The regular Download data and covers action now rejects corrupted or lemmatized descriptions, uses readable short descriptions and checks existing alternative sources when the prose is missing. Valid source sentences are shortened to at most 340 characters and 50 words. When no reliable text is available, a deterministic description is assembled from known theme/type/mechanics tags, or left blank when no usable facts exist. The data report distinguishes source text, metadata fallback, manual text and missing. Manually entered descriptions are preserved. No new controls or dependencies; optional existing Polish Ollama workflow is unchanged. The fallback is not a full rules summary.
+
+2.1.3 — Description fix: retains available rejected source text for reference. The short description editor displays the actual card text, including metadata fallback. No AI or new buttons. To recover text discarded by 2.1.2, run Download data and covers again.
+
+2.1.4 — Removed the redundant “Themes and categories:” prefix from automatic fallback descriptions.

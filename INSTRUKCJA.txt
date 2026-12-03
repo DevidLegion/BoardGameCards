@@ -1,17 +1,25 @@
-BOARD GAME CARDS 1.7 — Szybki start (Polski)
+BOARD GAME CARDS 2.1.4 — Szybki start (Polski)
 
-1. Rozpakuj cały ZIP do nowego folderu. Uruchom Start.bat.
-   Python 3 nadal jest wymagany: https://www.python.org/downloads/
-   Przy pierwszym uruchomieniu instalują się Pillow i ReportLab.
-   Podczas korzystania z aplikacji nie zamykaj okna konsoli.
-2. W górnym menu wybierz Polski. Zaimportuj CSV wyeksportowany ze swojej kolekcji BGG.
+WERSJA 2.1.4 — Zalecany import kolekcji
+1. Zaloguj się na BGG w zwykłej przeglądarce. W aplikacji rozwiń „Jak pobrać XML i CSV z BGG?” i wpisz swój login.
+2. Otwórz XML i zapisz gotową listę Ctrl+S jako collection.xml. Jeśli BGG przygotowuje kolekcję, odśwież później. Otwórz swoją kolekcję i wyeksportuj także CSV dla trudności i rekomendacji liczby graczy.
+3. Przeciągnij oba pliki na panel importu albo wybierz je jednocześnie. Każdy format działa również samodzielnie. Program łączy dane według BGG ID, zachowuje poprawki i status wydruku oraz zapisuje adresy obrazów z XML.
+4. Kliknij Pobierz dane i okładki. XML ma pierwszeństwo przed innymi zdalnymi źródłami okładek. Automatycznie pobrane okładki poniżej 500 px mogą zostać wymienione na szerszy obraz. Ręczne okładki i obrazy o nieznanym źródle pozostają bez zmian. Polskie grafiki wydania są pobierane przy wybranym trybie polskiej okładki, jeśli XML zawiera adres grafiki tego wydania.
+5. Kategorie rankingowe BGG uzupełniają brakujące typy gier. Reguły mechanik i kategorii tworzą edytowalne sugestie, oznaczone w informacji o źródle. Alternatywne bazy nadal uzupełniają pozostałe dane. XML nie zawiera pełnych opisów ani mechanik.
+6. Raport danych w opcjach zaawansowanych zawiera historię ostatnich 100 ukończonych etapów pobierania. Historia jest w pliku download_history.json w folderze danych programu. Parametry zapytań adresów URL są usuwane z zapisywanych logów. Zachowaj eksport projektu JSON.
+Pobieranie na żywo oraz EXE należy przetestować na własnym komputerze.
+
+
+1. Gotowy BoardGameCards.exe uruchom dwuklikiem (Python nie jest wymagany).
+   Aby skompilować kod źródłowy, rozpakuj ZIP, zainstaluj Python i uruchom
+   Build_EXE.bat. Podczas pracy programu nie zamykaj okna konsoli.
+2. W górnym menu wybierz Polski. Zaimportuj XML i opcjonalnie CSV ze swojej kolekcji BGG.
 3. Domyślnie bez tokenu. Aby użyć oficjalnego API, zaznacz „Użyj tokenu BGG API”
    pod głównym przyciskiem i wklej zatwierdzony token. Najedź na opcję lub ?
    (albo kliknij ?) po instrukcję rejestracji. Kliknij raz „Pobierz dane i okładki”.
    W trybie tokenu program pobiera szczegóły i brakujące okładki z BGG.
-   Bez tokenu: Program najpierw pobiera informacje,
-   następnie brakujące okładki z uwzględnieniem adresów znalezionych podczas
-   pierwszego etapu. Zapisuje projekt po każdym etapie i zachowuje istniejące
+   Bez tokenu: Program najpierw pobiera okładki z XML, następnie uzupełnia
+   dane i brakujące okładki z pozostałych źródeł. Zapisuje projekt po każdym etapie i zachowuje istniejące
    dane. Ponowne kliknięcie ponawia uzupełnianie braków. Dostępność zależy od źródeł.
 4. Zaznacz gry i kliknij „Pobierz PDF do druku”. Niżej są ustawienia wydruku.
    A4, dziewięć kart 63 × 88 mm na arkusz, skala 100%, domyślnie druk dwustronny
@@ -57,3 +65,39 @@ WSPARCIE PROJEKTU
 Panel Wesprzyj projekt pokazuje Ko-fi w interfejsie angielskim lub Suppi w polskim.
 Wpłaty są dobrowolne. Jeżeli widget jest blokowany lub się nie wczyta, użyj linku
 pod nim. Widgety zewnętrzne wymagają połączenia z internetem.
+
+WERSJA 1.8 — Okładki i zapis projektu
+Błędy 429 i przejściowe 5xx: ponowienia po 30 i 60 sekundach (lub dłużej,
+zgodnie z Retry-After), drugie przejście dla przejściowych braków. Jeśli
+serwer wymaga ponad 120 sekund, odłóż pobranie na później. Błędy 401/403
+nie są ponawiane.
+Filtr Niska rozdzielczość okładki i raport oznaczają obrazy poniżej 500 px
+szerokości. Szukaj okładki otwiera BGG lub wyszukiwarkę obrazów.
+W edytorze można wkleić obraz Ctrl+V; plik można też przeciągnąć na kartę.
+W ustawieniach zaawansowanych Wczytaj folder okładek dopasowuje pliki do ID
+BGG lub znormalizowanego tytułu; pomija niejednoznaczne dopasowania oraz
+karty z okładką.
+Lokalny projekt przechowuje odwołania do obrazów w cache/images. Pierwszy
+zapis starszego projektu tworzy kopię projekt_before_1.8.json. Eksport JSON
+pozostaje samodzielny i zawiera okładki. Nie kasuj katalogu cache/images.
+Starsza wersja nie odczyta nowych odwołań: przy powrocie do 1.7 użyj
+wyeksportowanego JSON lub kopii sprzed aktualizacji.
+
+WERSJA 1.9 — Kody QR
+W ustawieniach wydruku domyślnie zaznaczono kod QR na kartach. Wybierz YouTube - How to play (domyślnie), BGG - Game videos lub BGG - Game page. Wyszukiwanie YouTube zależy od języka kart; przy braku ID BGG program używa YouTube. W edytorze karty można podać własny adres HTTP/HTTPS, który ma pierwszeństwo. Puste pole przywraca ustawienie globalne. Kody są na rewersie, w podglądzie oraz w PDF. Generowanie jest lokalne; otwarcie linku wymaga internetu. Przed drukiem całej talii sprawdź skanowanie w skali 100%. Dłuższy opis może być skrócony, aby zmieścić kod.
+
+
+WERSJA 2.0 — Rozszerzone pobieranie
+Kliknij Pobierz dane i okładki. Program sprawdzi zbiory danych, TableArchive i Wikidata, pobierze pewne okładki, następnie wyszuka kandydatów w Commons dla brakujących gier (do 20 nieprzeszukanych gier na przebieg; wyniki i brak wyników są zapamiętywane na 7 dni). Ponowne uruchomienie przesuwa wyszukiwanie na kolejne pozycje. Zachowuje istniejące okładki i ręczne poprawki.
+Uzupełnij brakujące dane: przeglądaj karty kolejno, wybieraj spośród kandydatów, wklej obraz, przeciągnij plik, wpisz bezpośredni publiczny adres HTTPS obrazu lub otwórz wyszukiwanie materiałów wydawcy. Zdjęcia Commons i wyniki wyszukiwania nie są automatycznie uznawane za okładki. Przed zatwierdzeniem sprawdź grę, wydanie, licencję i prawa do użycia. Eksport atrybucji grafik znajduje się w ustawieniach zaawansowanych — dołącz wymagane informacje do wydruków.
+Opcjonalne klucze w ustawieniach zaawansowanych: TableArchive (https://tablearchive.dev/docs/authentication) udostępnia dodatkowe podpisane adresy zdjęć; Brave Search API umożliwia ręczne wyszukiwanie obrazów i stron wydawców (może być płatne). Klucze nie są zapisywane. Wikidata i Commons nie wymagają klucza. Program nie scrapuje dowolnych stron wydawców ani nieudokumentowanego API BGG.
+Import dodatkowych baz CSV/JSON: stosuj bgg_id lub tytuł + rok przy jednoznacznym dopasowaniu i braku ID. Jeżeli istnieje kolumna id, musi oznaczać ID BGG, a nie numer wewnętrzny wydawcy. JSON może być listą lub obiektem zawierającym games/items/records. Przykładowe pola: bgg_id,title,year,description,theme,kind,mechanics,description_pl,image_url,cover_urls,publisher,publisher_url,license,attribution. Adresy spoza BGG trafiają do zatwierdzenia.
+Dostępność i prawa do danych zależą od źródeł. Wikidata często daje tylko krótkie opisy identyfikacyjne, Commons zdjęcia gry zamiast okładek. Testy API wykonano na symulowanych odpowiedziach, bez potwierdzenia rzeczywistego pokrycia kolekcji.
+
+
+2.1.2 — Automatyczna jakość opisów EN (bez AI):
+Zwykły przycisk Pobierz dane i okładki odrzuca zniekształcone i lematyzowane opisy, używa poprawnych krótkich opisów oraz sprawdza istniejące źródła alternatywne, gdy brakuje tekstu. Poprawne zdania są skracane do maks. 340 znaków i 50 słów. Przy braku wiarygodnego tekstu opis powstaje regułowo z dostępnej tematyki, typu i mechanik; jeśli brak również faktów, pole pozostaje puste. Raport danych rozróżnia tekst źródłowy, opis z metadanych, ręczny i brak opisu. Ręczne opisy są zachowywane. Bez nowych przycisków i zależności. Dotychczasowa opcjonalna funkcja Ollama dla PL pozostaje bez zmian. Opis z metadanych nie jest streszczeniem zasad.
+
+2.1.3 — Poprawka opisów: zachowuje dostępny tekst źródłowy, nawet jeśli został odrzucony. Pole krótkiego opisu pokazuje rzeczywisty opis karty, również zastępczy z metadanych. Bez AI i nowych przycisków. Aby odzyskać tekst odrzucony przez 2.1.2, ponownie kliknij Pobierz dane i okładki.
+
+2.1.4 — Usunięto zbędny wstęp „Themes and categories:” z automatycznych opisów zastępczych.
